@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Packing Checklist</title>
+<style>
+body{font-family:Arial;background:#fff7ed;padding:25px}
+main{max-width:480px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{padding:12px;margin:8px 0;box-sizing:border-box}
+#item{width:65%}
+button{background:#ea580c;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#ffedd5;margin:8px 0}
+.packed{text-decoration:line-through;color:gray}
+</style>
+</head>
+<body>
+<main>
+<h1>Travel Packing Checklist</h1>
+<input id="item" placeholder="Enter an item">
+<button id="add">Add Item</button>
+<p id="progress">Packed: 0 / 0</p>
+<ul id="list"></ul>
+</main>
+<script>
+const item=document.getElementById("item");
+const list=document.getElementById("list");
+const progress=document.getElementById("progress");
+let items=JSON.parse(localStorage.getItem("packingItems")||"[]");
+
+function save(){
+localStorage.setItem("packingItems",JSON.stringify(items));
+render();
+}
+function render(){
+list.innerHTML="";
+items.forEach((entry,index)=>{
+const li=document.createElement("li");
+const label=document.createElement("label");
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.checked=entry.packed;
+checkbox.onchange=()=>{
+items[index].packed=checkbox.checked;
+save();
+};
+const span=document.createElement("span");
+span.textContent=" "+entry.name;
+if(entry.packed)span.className="packed";
+label.append(checkbox,span);
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+items.splice(index,1);
+save();
+};
+li.append(label,del);
+list.append(li);
+});
+progress.textContent="Packed: "+
+items.filter(x=>x.packed).length+" / "+items.length;
+}
+document.getElementById("add").onclick=()=>{
+const value=item.value.trim();
+if(!value)return;
+items.push({name:value,packed:false});
+item.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
