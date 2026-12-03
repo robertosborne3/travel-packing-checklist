@@ -10,3 +10,5 @@ A simple tool for organizing travel items.
 
 ## Purpose
 To help users prepare for trips.
+## Usage
+Prepare a packing list and check off items as you pack for your trip.
