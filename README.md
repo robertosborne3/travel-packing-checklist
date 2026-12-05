@@ -14,3 +14,5 @@ To help users prepare for trips.
 Prepare a packing list and check off items as you pack for your trip.
 ## Example
 Create a travel checklist containing clothes, documents, and chargers.
+## Project Goals
+Help travelers prepare organized packing lists.
