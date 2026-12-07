@@ -19,3 +19,5 @@ Help travelers prepare organized packing lists.
 ## Key Benefits
 - Organized packing lists
 - Better travel preparation
+## Future Improvements
+- Add reusable packing templates.
