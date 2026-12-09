@@ -21,3 +21,5 @@ Help travelers prepare organized packing lists.
 - Better travel preparation
 ## Future Improvements
 - Add reusable packing templates.
+## Usage Tips
+Check essential travel documents before departure.
